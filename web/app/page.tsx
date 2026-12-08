@@ -1,6 +1,6 @@
-
 "use client";
 
+import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 
 const BOARD_SIZE = 12;
@@ -25,6 +25,9 @@ const TILES = Array.from(
   }
 );
 
+const GITHUB_URL =
+  "https://github.com/Arka-1596/snake-ai-numpy-dqn";
+
 export default function Home() {
   const [animationKey, setAnimationKey] = useState(0);
 
@@ -35,7 +38,11 @@ export default function Home() {
   return (
     <main className="site">
       <header className="masthead">
-        <a className="brand" href="#" aria-label="Snake Studies home">
+        <Link
+          className="brand"
+          href="/"
+          aria-label="Snake Studies home"
+        >
           <span className="brand-mark" aria-hidden="true">
             <span />
             <span />
@@ -43,13 +50,24 @@ export default function Home() {
             <span />
           </span>
           <span>SNAKE / STUDIES</span>
-        </a>
+        </Link>
 
         <nav className="nav" aria-label="Main navigation">
+          <Link
+            href="/play"
+            style={{
+              color: "var(--accent)",
+              fontWeight: 700,
+            }}
+          >
+            LIVE GAME ↗
+          </Link>
+
           <a href="#study">THE STUDY</a>
           <a href="#method">THE METHOD</a>
+
           <a
-            href="https://github.com/Arka-1596"
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -58,15 +76,23 @@ export default function Home() {
         </nav>
       </header>
 
-      <section className="hero" aria-labelledby="hero-title">
+      <section
+        className="hero"
+        aria-labelledby="hero-title"
+      >
         <div className="hero-copy">
           <div className="eyebrow">
             <span className="eyebrow-dot" />
             AN EXPERIMENT IN LEARNING
-            <span className="eyebrow-number">NO. 001 / 2026</span>
+            <span className="eyebrow-number">
+              NO. 001 / 2026
+            </span>
           </div>
 
-          <h1 id="hero-title" className="hero-title">
+          <h1
+            id="hero-title"
+            className="hero-title"
+          >
             THE ART
             <span>OF</span>
             <em>LEARNING.</em>
@@ -80,24 +106,40 @@ export default function Home() {
               <br />
               A thousand decisions.
               <br />
-              <strong>No instructions on how to win.</strong>
+              <strong>
+                No instructions on how to win.
+              </strong>
             </p>
 
-            <a className="editorial-link" href="#study">
-              EXPLORE THE STUDY
-              <span aria-hidden="true">↘</span>
-            </a>
+            <Link
+              href="/play"
+              className="replay-button"
+              style={{
+                background: "var(--ink)",
+                color: "var(--paper)",
+                padding: "16px 20px",
+                minHeight: 46,
+                whiteSpace: "nowrap",
+              }}
+            >
+              WATCH THE AI PLAY
+              <span aria-hidden="true">↗</span>
+            </Link>
           </div>
 
           <div className="hero-index">
-            <span>ARTIFICIAL LEARNING, HUMAN CURIOSITY.</span>
+            <span>
+              ARTIFICIAL LEARNING, HUMAN CURIOSITY.
+            </span>
             <span>01 — 04</span>
           </div>
         </div>
 
         <figure className="artwork">
           <div className="artwork-top">
-            <span>FIG. 01 — THE MOVING PATTERN</span>
+            <span>
+              FIG. 01 — THE MOVING PATTERN
+            </span>
             <span>12 × 12</span>
           </div>
 
@@ -118,8 +160,12 @@ export default function Home() {
                     key={tile.index}
                     className={[
                       "checker-tile",
-                      tile.dark ? "checker-tile--dark" : "checker-tile--light",
-                      tile.snake ? "checker-tile--snake" : "",
+                      tile.dark
+                        ? "checker-tile--dark"
+                        : "checker-tile--light",
+                      tile.snake
+                        ? "checker-tile--snake"
+                        : "",
                     ].join(" ")}
                     style={style}
                   />
@@ -130,6 +176,7 @@ export default function Home() {
             <span className="frame-label frame-label--left">
               MOVEMENT / STUDY
             </span>
+
             <span className="frame-label frame-label--right">
               001
             </span>
@@ -137,9 +184,10 @@ export default function Home() {
 
           <div className="artwork-bottom">
             <figcaption>
-              A geometric interpretation of the Snake environment.
+              A geometric interpretation of Snake.
               <span>
-                The live model will occupy this space in the next stage.
+                Explore the live, autonomous
+                version through the game link.
               </span>
             </figcaption>
 
@@ -155,22 +203,45 @@ export default function Home() {
         </figure>
       </section>
 
-      <section className="stat-strip" id="study" aria-label="Project facts">
+      <section
+        className="stat-strip"
+        id="study"
+        aria-label="Project facts"
+      >
         <div className="stat">
-          <span className="stat-number">11</span>
-          <span className="stat-caption">OBSERVATIONS</span>
+          <span className="stat-number">
+            11
+          </span>
+          <span className="stat-caption">
+            OBSERVATIONS
+          </span>
         </div>
+
         <div className="stat">
-          <span className="stat-number">64</span>
-          <span className="stat-caption">HIDDEN NEURONS</span>
+          <span className="stat-number">
+            64
+          </span>
+          <span className="stat-caption">
+            HIDDEN NEURONS
+          </span>
         </div>
+
         <div className="stat">
-          <span className="stat-number">03</span>
-          <span className="stat-caption">POSSIBLE MOVES</span>
+          <span className="stat-number">
+            03
+          </span>
+          <span className="stat-caption">
+            POSSIBLE MOVES
+          </span>
         </div>
+
         <div className="stat">
-          <span className="stat-number">5.64</span>
-          <span className="stat-caption">EVALUATION AVG.</span>
+          <span className="stat-number">
+            23.26
+          </span>
+          <span className="stat-caption">
+            REWARD V2 EVALUATION AVG.
+          </span>
         </div>
       </section>
 
@@ -193,33 +264,36 @@ export default function Home() {
 
           <div className="manifesto-content">
             <p>
-              The snake was never told where to go. It was given a
-              world to observe, a set of decisions to make, and
-              consequences to learn from.
+              The snake was never told where to go.
+              It was given a world to observe,
+              a set of decisions to make,
+              and consequences to learn from.
             </p>
 
             <div className="method-entry">
               <span>01 / OBSERVE</span>
               <p>
-                Eleven numerical signals describe nearby danger,
-                direction, and the position of food.
+                Eleven numerical signals describe
+                nearby danger, direction, and the
+                position of food.
               </p>
             </div>
 
             <div className="method-entry">
               <span>02 / DECIDE</span>
               <p>
-                A neural network built with NumPy estimates the
-                value of moving straight, turning left, or
-                turning right.
+                A neural network built with NumPy
+                estimates the value of moving straight,
+                turning left, or turning right.
               </p>
             </div>
 
             <div className="method-entry">
               <span>03 / LEARN</span>
               <p>
-                Rewards and experience replay allow the network
-                to adjust its weights through backpropagation.
+                Rewards and experience replay allow
+                the network to adjust its weights
+                through backpropagation.
               </p>
             </div>
           </div>
@@ -227,7 +301,9 @@ export default function Home() {
       </section>
 
       <section className="closing">
-        <div className="closing-marker">✳</div>
+        <div className="closing-marker">
+          ✳
+        </div>
 
         <p className="closing-label">
           AN ONGOING EXPERIMENT
@@ -250,8 +326,12 @@ export default function Home() {
             PYTHON / NUMPY / DQN
           </span>
 
+          <Link href="/play">
+            WATCH THE AI PLAY ↗
+          </Link>
+
           <a
-            href="https://github.com/Arka-1596"
+            href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
           >

@@ -1,0 +1,733 @@
+/* ==========================================
+   SNAKE STUDIES - COMPACT LIVE GAME
+   Editorial / Checkerboard / Responsive
+========================================== */
+
+.page {
+  --paper: #f1eee5;
+  --ink: #191919;
+  --accent: #ef6043;
+
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans, Arial, sans-serif);
+}
+
+.page * {
+  box-sizing: border-box;
+}
+
+.page button,
+.page select {
+  font: inherit;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+  height: 54px;
+  padding: 0 3%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.mark {
+  font-family: monospace;
+  font-size: 10px;
+  line-height: 0.7;
+}
+
+.headerNote,
+.kicker,
+.sectionHead,
+.status,
+.controls,
+.caption,
+.networkHeader > span,
+.observationHeader,
+.note,
+.footer {
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  letter-spacing: 0.025em;
+}
+
+/* ==========================================
+   COMPACT INTRODUCTION
+========================================== */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 350px);
+  align-items: center;
+  column-gap: 24px;
+
+  padding: 12px 3% 15px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.kicker {
+  grid-column: 1 / -1;
+  margin: 0 0 7px;
+  font-size: 9px;
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(42px, 5vw, 76px);
+  line-height: 0.95;
+  letter-spacing: -0.085em;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+/* Keep WATCH IT THINK on a single line */
+
+.intro h1 br {
+  display: none;
+}
+
+.intro h1 em {
+  display: inline;
+  margin-left: 0.17em;
+  font-family: Georgia, serif;
+  font-size: 0.9em;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+
+.introText {
+  align-self: center;
+  max-width: 350px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   MAIN SIDE-BY-SIDE LAYOUT
+========================================== */
+
+.layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  border-bottom: 1px solid var(--ink);
+  align-items: stretch;
+}
+
+.gameSection {
+  min-width: 0;
+  padding: 13px 22px 16px;
+  background: var(--accent);
+  border-right: 1px solid var(--ink);
+}
+
+.sectionHead {
+  min-height: 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================
+   SMALLER CHECKERBOARD
+========================================== */
+
+.boardFrame {
+  position: relative;
+
+  /* Scale with screen height to avoid
+     the large desktop scrolling problem. */
+  width: min(100%, 53svh, 510px);
+
+  margin: 0 auto;
+  padding: 9px;
+  background: var(--ink);
+
+  box-shadow:
+    7px 7px 0 rgba(25, 25, 25, 0.14);
+}
+
+.board {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+
+  aspect-ratio: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dark {
+  background: var(--ink);
+}
+
+.light {
+  background: var(--paper);
+}
+
+/* ==========================================
+   SNAKE / FOOD
+========================================== */
+
+.snakeHead,
+.snakeBody {
+  display: block;
+  width: 88%;
+  height: 88%;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.snakeHead {
+  z-index: 1;
+  background: #ff9179;
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
+
+.food {
+  z-index: 2;
+
+  width: 43%;
+  height: 43%;
+
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+/* ==========================================
+   GAME-OVER OVERLAY
+========================================== */
+
+.gameOverlay {
+  position: absolute;
+  inset: 9px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  padding: 18px;
+
+  background: rgba(25, 25, 25, 0.93);
+  color: var(--paper);
+  text-align: center;
+}
+
+.gameOverlay > span {
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+}
+
+.gameOverlay strong {
+  font-size: clamp(30px, 4vw, 56px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.075em;
+}
+
+.gameOverlay button {
+  padding: 10px 15px;
+  color: var(--paper);
+  border: 1px solid var(--paper);
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+}
+
+.gameOverlay button:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* ==========================================
+   COMPACT GAME CONTROLS
+========================================== */
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.controls button,
+.speedControl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 38px;
+  padding: 0 14px;
+
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+}
+
+.controls button {
+  cursor: pointer;
+}
+
+.controls button:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.speedControl {
+  gap: 9px;
+}
+
+.speedControl select {
+  max-width: 115px;
+  border: 0;
+  outline-offset: 3px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.caption {
+  max-width: 480px;
+  margin: 13px auto 0;
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ==========================================
+   RIGHT INFORMATION PANEL
+========================================== */
+
+.information {
+  min-width: 0;
+  padding: 13px 24px 16px;
+}
+
+/* ==========================================
+   COMPACT SCORE
+========================================== */
+
+.bigScore {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 10px 0;
+}
+
+.bigScore span {
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.bigScore strong {
+  font-size: clamp(55px, 8svh, 84px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.09em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================
+   CURRENT ACTION
+========================================== */
+
+.networkHeader {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 14px 0 12px;
+}
+
+.networkHeader strong {
+  font-size: clamp(25px, 3vw, 44px);
+  font-weight: 900;
+  letter-spacing: -0.065em;
+  line-height: 1;
+}
+
+/* ==========================================
+   THREE Q-VALUES ON ONE ROW
+========================================== */
+
+.qValues {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.qValues > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 9px;
+
+  min-width: 0;
+  min-height: 60px;
+
+  padding: 10px;
+  border: 1px solid var(--ink);
+
+  font-family: var(--mono, monospace);
+  font-size: 10px;
+}
+
+.qValues strong {
+  font-size: clamp(12px, 1.15vw, 17px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.selectedQ {
+  background: var(--accent);
+}
+
+/* ==========================================
+   OBSERVATIONS
+========================================== */
+
+.observationHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin: 18px 0 9px;
+}
+
+/* 11 inputs in 3 columns instead of 2 */
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.features > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+
+  min-width: 0;
+  min-height: 30px;
+  padding: 8px;
+
+  border: 1px solid var(--ink);
+
+  font-family: var(--mono, monospace);
+  font-size: 9px;
+}
+
+.features strong {
+  flex-shrink: 0;
+  font-size: 11px;
+}
+
+.activeFeature {
+  background: var(--accent);
+}
+
+.note {
+  margin: 14px 0 0;
+  padding: 11px 0 0;
+
+  border-top: 1px solid var(--ink);
+
+  font-size: 9px;
+  line-height: 1.6;
+  color: #5e5a52;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  min-height: 39px;
+  padding: 10px 3%;
+
+  font-family: var(--mono, monospace);
+  font-size: 9px;
+}
+
+.footer a {
+  border-bottom: 1px solid var(--ink);
+}
+
+.footer a:hover {
+  color: var(--accent);
+}
+
+/* ==========================================
+   SHORT DESKTOP SCREENS
+========================================== */
+
+@media (min-width: 1001px) and (max-height: 720px) {
+  .header {
+    height: 45px;
+  }
+
+  .intro {
+    padding-top: 8px;
+    padding-bottom: 9px;
+  }
+
+  .intro h1 {
+    font-size: clamp(36px, 4vw, 55px);
+  }
+
+  .boardFrame {
+    width: min(100%, 46svh, 430px);
+  }
+
+  .bigScore strong {
+    font-size: 54px;
+  }
+
+  .gameSection,
+  .information {
+    padding-top: 9px;
+    padding-bottom: 10px;
+  }
+}
+
+/* ==========================================
+   TABLETS / SMALL LAPTOPS
+========================================== */
+
+@media (max-width: 1000px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 26px 4%;
+  }
+
+  .kicker {
+    margin-bottom: 0;
+  }
+
+  .intro h1 {
+    font-size: clamp(45px, 7vw, 76px);
+  }
+
+  .introText {
+    max-width: 480px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .gameSection {
+    border-right: 0;
+    border-bottom: 1px solid var(--ink);
+    padding: 22px 4%;
+  }
+
+  .boardFrame {
+    width: min(100%, 72svh, 540px);
+  }
+
+  .information {
+    padding: 25px 4% 35px;
+  }
+
+  .bigScore strong {
+    font-size: 86px;
+  }
+
+  .networkHeader strong {
+    font-size: 42px;
+  }
+
+  .features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .header {
+    height: 62px;
+    padding: 0 5%;
+  }
+
+  .headerNote {
+    display: none;
+  }
+
+  .brand {
+    font-size: 12px;
+  }
+
+  .intro {
+    padding: 27px 5%;
+  }
+
+  .intro h1 {
+    font-size: clamp(36px, 8.5vw, 60px);
+    white-space: normal;
+  }
+
+  .introText {
+    font-size: 13px;
+  }
+
+  .gameSection {
+    padding: 17px 5% 24px;
+  }
+
+  .boardFrame {
+    width: min(100%, 91svw, 480px);
+    padding: 6px;
+    box-shadow: 5px 5px 0 rgba(25, 25, 25, 0.14);
+  }
+
+  .gameOverlay {
+    inset: 6px;
+  }
+
+  .controls {
+    justify-content: flex-start;
+  }
+
+  .controls button,
+  .speedControl {
+    padding: 0 10px;
+  }
+
+  .information {
+    padding: 24px 5% 35px;
+  }
+
+  .bigScore {
+    gap: 9px;
+  }
+
+  .bigScore span {
+    font-size: 9px;
+  }
+
+  .bigScore strong {
+    font-size: 65px;
+  }
+
+  .networkHeader strong {
+    font-size: 32px;
+  }
+
+  .qValues {
+    gap: 5px;
+  }
+
+  .qValues > div {
+    padding: 8px 6px;
+    font-size: 9px;
+  }
+
+  .qValues strong {
+    font-size: 12px;
+  }
+
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .features > div {
+    font-size: 9px;
+  }
+
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 5%;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .page *,
+  .page *::before,
+  .page *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
